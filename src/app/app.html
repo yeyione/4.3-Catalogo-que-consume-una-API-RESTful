@@ -1,8 +1,13 @@
 <header class="cabecera">
   <h1>{{ title() }}</h1>
   <nav>
-    <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Personajes</a>
+    <a routerLink="/inicio" routerLinkActive="activo">Inicio</a>
+    <a routerLink="/catalogo" routerLinkActive="activo">Catálogo</a>
     <a routerLink="/formulario" routerLinkActive="activo">Formulario</a>
+    <a routerLink="/admin" routerLinkActive="activo">Admin</a>
+    @if (auth.isLoggedIn()) {
+      <button class="cerrar" (click)="cerrarSesion()">Cerrar sesión</button>
+    }
   </nav>
 </header>
 

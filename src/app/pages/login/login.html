@@ -1,0 +1,21 @@
+<section class="login">
+  <h2>Iniciar sesión</h2>
+
+  <form (ngSubmit)="entrar()" #f="ngForm">
+    <label>
+      Usuario
+      <input name="usuario" [(ngModel)]="usuario" required />
+    </label>
+
+    <label>
+      Contraseña
+      <input name="password" type="password" [(ngModel)]="password" required />
+    </label>
+
+    <button type="submit" [disabled]="f.invalid">Entrar</button>
+  </form>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+</section>

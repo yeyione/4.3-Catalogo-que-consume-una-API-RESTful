@@ -1,0 +1,21 @@
+<section class="admin">
+  <h2>Panel de administración</h2>
+
+  <form (ngSubmit)="guardar()">
+    <label>
+      Nombre
+      <input name="nombre" [(ngModel)]="nombre" (input)="alEscribir()" />
+    </label>
+
+    <label>
+      Notas
+      <textarea name="notas" rows="4" [(ngModel)]="notas" (input)="alEscribir()"></textarea>
+    </label>
+
+    <button type="submit">Guardar</button>
+  </form>
+
+  @if (mensaje()) {
+    <p class="ok">{{ mensaje() }}</p>
+  }
+</section>

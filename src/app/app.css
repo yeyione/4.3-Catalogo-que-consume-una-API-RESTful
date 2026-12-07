@@ -16,6 +16,8 @@
 
 nav {
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 16px;
 }
 
@@ -23,10 +25,25 @@ nav a {
   color: white;
   text-decoration: none;
   padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
 }
 
 nav a.activo {
   border-bottom: 2px solid white;
+  font-weight: bold;
+}
+
+.cerrar {
+  padding: 4px 12px;
+  border: 1px solid white;
+  border-radius: 6px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+.cerrar:hover {
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .contenedor {
