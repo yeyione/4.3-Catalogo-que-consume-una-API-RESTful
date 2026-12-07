@@ -1,0 +1,30 @@
+<section class="lista">
+  <input
+    #entrada
+    class="buscador"
+    type="text"
+    placeholder="Buscar por nombre..."
+    [value]="busqueda()"
+    (input)="buscar(entrada.value)"
+  />
+
+  @if (cargando()) {
+    <p class="estado">Cargando...</p>
+  } @else if (error()) {
+    <p class="estado error">{{ error() }}</p>
+  } @else {
+    <div class="grid">
+      @for (p of personajes(); track p.id) {
+        <app-tarjeta [personaje]="p" />
+      } @empty {
+        <p class="estado">No hay resultados.</p>
+      }
+    </div>
+
+    <div class="paginacion">
+      <button (click)="anterior()" [disabled]="!info()?.prev">Anterior</button>
+      <span>Página {{ pagina() }} de {{ info()?.pages ?? 0 }}</span>
+      <button (click)="siguiente()" [disabled]="!info()?.next">Siguiente</button>
+    </div>
+  }
+</section>
