@@ -46,12 +46,6 @@ ng serve
 
 Abrir http://localhost:4200
 
-## Extras implementados
-
-- Paginación con botones "Anterior" y "Siguiente" (`info.next` / `info.prev`).
-- Buscador por nombre usando el parámetro `?name=` de la API.
-- Formulario con POST a JSONPlaceholder que muestra el objeto devuelto.
-
 ## Capturas
 
 ### Lista
@@ -85,4 +79,30 @@ Abrir http://localhost:4200
 
 ### Capturas de la actividad 4
 
-Guardar en `docs/`: `menu-activo.png`, `detalle.png`, `login.png`, `admin.png, confirmacion.png`, `404.png`, `lazy-loading.png`.
+#### Menú con la opción activa
+
+![Menú activo](docs/menu-activo.png)
+
+#### Detalle de un personaje
+
+![Detalle](docs/detalle.png)
+
+#### Redirección al login al entrar a /admin sin sesión
+
+![Login](docs/login.png)
+
+#### Panel de administración
+
+![Admin](docs/admin.png)
+
+#### Confirmación al salir con cambios sin guardar
+
+![Confirmación](docs/confirmacion.png)
+
+#### Página 404
+
+![404](docs/404.png)
+
+#### Lazy loading del panel admin (pestaña Network)
+
+![Lazy loading](docs/lazy-loading.png)
