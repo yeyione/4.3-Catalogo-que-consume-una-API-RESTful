@@ -17,7 +17,7 @@ export class ApiService {
 
     return this.http.get<RespuestaApi>(consulta).pipe(
       catchError(err => {
-
+        // La API responde 404 cuando la búsqueda no encuentra nada
         if (err.status === 404) {
           const vacio: RespuestaApi = {
             info: { count: 0, pages: 0, next: null, prev: null },
@@ -35,7 +35,7 @@ export class ApiService {
     return this.http.get<Personaje>(`${this.url}/${id}`);
   }
 
-
+  // Extra: POST a JSONPlaceholder
   crearPost(post: Post): Observable<Post> {
     return this.http.post<Post>(this.urlPosts, post).pipe(
       catchError(err => {
