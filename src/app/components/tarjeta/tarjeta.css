@@ -1,0 +1,23 @@
+.tarjeta {
+  background: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.tarjeta img {
+  width: 100%;
+  display: block;
+}
+
+.contenido {
+  padding: 12px;
+}
+
+.contenido h3 {
+  margin: 0 0 8px;
+}
+
+.contenido p {
+  margin: 4px 0;
+}
