@@ -23,7 +23,7 @@ Proyecto Angular que consume una API pública con `HttpClient`, modela los datos
 - `species`
 - `image`
 
-Se usa también `info.next` e `info.prev` (botones Anterior/Siguiente) e `info.pages`.
+De la respuesta paginada se usa también `info.next` e `info.prev` (botones Anterior/Siguiente) e `info.pages`.
 
 ## Estructura
 
@@ -46,6 +46,12 @@ ng serve
 
 Abrir http://localhost:4200
 
+## Extras implementados
+
+- Paginación con botones "Anterior" y "Siguiente" (`info.next` / `info.prev`).
+- Buscador por nombre usando el parámetro `?name=` de la API.
+- Formulario con POST a JSONPlaceholder que muestra el objeto devuelto.
+
 ## Capturas
 
 ### Lista
@@ -59,3 +65,24 @@ Abrir http://localhost:4200
 ### Estado de error
 
 ![Error](docs/error.png)
+
+## Actividad 4: Enrutamiento
+
+| Ruta            | Página        | Notas                                             |
+| --------------- | ------------- | ------------------------------------------------- |
+| `/inicio`       | Inicio        | `/` redirige aquí                                 |
+| `/catalogo`     | Lista         | Query params `?pagina=2&name=rick`                |
+| `/catalogo/:id` | Detalle       | Parámetro recibido con `input.required<string>()` |
+| `/formulario`   | Formulario    | POST a JSONPlaceholder                            |
+| `/login`        | Login         | Usuario `admin`, contraseña `1234`                |
+| `/admin`        | Admin         | Lazy loading + `authGuard` + `cambiosGuard`       |
+| `**`            | No encontrado | Página 404                                        |
+
+### Guards
+
+- `authGuard` (CanActivate): sin sesión redirige a `/login`.
+- `cambiosGuard` (CanDeactivate): pide confirmación si el formulario de Admin tiene cambios sin guardar.
+
+### Capturas de la actividad 4
+
+Guardar en `docs/`: `menu-activo.png`, `detalle.png`, `login.png`, `admin.png, confirmacion.png`, `404.png`, `lazy-loading.png`.
