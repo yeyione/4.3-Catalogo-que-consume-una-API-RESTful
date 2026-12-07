@@ -1,0 +1,11 @@
+<header class="cabecera">
+  <h1>{{ title() }}</h1>
+  <nav>
+    <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Personajes</a>
+    <a routerLink="/formulario" routerLinkActive="activo">Formulario</a>
+  </nav>
+</header>
+
+<main class="contenedor">
+  <router-outlet />
+</main>
