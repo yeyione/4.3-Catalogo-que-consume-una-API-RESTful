@@ -1,4 +1,6 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { ApiService } from '../../services/api.service';
 import { InfoPaginacion, Personaje } from '../../interfaces/personaje.interface';
 import { Tarjeta } from '../tarjeta/tarjeta';
@@ -11,6 +13,9 @@ import { Tarjeta } from '../tarjeta/tarjeta';
 })
 export class Lista implements OnInit {
   private api = inject(ApiService);
+  private router = inject(Router);
+  private route = inject(ActivatedRoute);
+  private peticion?: Subscription;
 
   personajes = signal<Personaje[]>([]);
   cargando = signal(true);
@@ -22,14 +27,22 @@ export class Lista implements OnInit {
   busqueda = signal('');
 
   ngOnInit(): void {
-    this.cargar();
+    // Cada vez que cambian los query params (?pagina=2&name=rick) se recarga la lista
+    this.route.queryParamMap.subscribe((params) => {
+      this.pagina.set(Number(params.get('pagina')) || 1);
+      this.busqueda.set(params.get('name') ?? '');
+      this.cargar();
+    });
   }
 
   cargar(): void {
     this.cargando.set(true);
     this.error.set('');
 
-    this.api.getAll(this.pagina(), this.busqueda()).subscribe({
+    // Cancela la petición anterior si todavía no terminaba
+    this.peticion?.unsubscribe();
+
+    this.peticion = this.api.getAll(this.pagina(), this.busqueda()).subscribe({
       next: (respuesta) => {
         this.personajes.set(respuesta.results);
         this.info.set(respuesta.info);
@@ -44,21 +57,29 @@ export class Lista implements OnInit {
 
   anterior(): void {
     if (this.info()?.prev) {
-      this.pagina.update((p) => p - 1);
-      this.cargar();
+      this.irAPagina(this.pagina() - 1);
     }
   }
 
   siguiente(): void {
     if (this.info()?.next) {
-      this.pagina.update((p) => p + 1);
-      this.cargar();
+      this.irAPagina(this.pagina() + 1);
     }
   }
 
   buscar(texto: string): void {
-    this.busqueda.set(texto);
-    this.pagina.set(1);
-    this.cargar();
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { name: texto.trim() || null, pagina: 1 },
+      queryParamsHandling: 'merge',
+    });
+  }
+
+  private irAPagina(n: number): void {
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { pagina: n },
+      queryParamsHandling: 'merge',
+    });
   }
 }
